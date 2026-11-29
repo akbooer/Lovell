@@ -4,13 +4,14 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.10.25",
+    VERSION = "2026.11.28",
     DESCRIPTION = "FITS headers for current observation",
   }
 
 -- 2026.06.06  Version 0
 -- 2026.06.18  access stack object directly
 -- 2026.10.25  add frame# slider
+-- 2026.11.28  add filename to bottom of display
 
 
 local _log = require "logger" (_M)
@@ -80,6 +81,8 @@ function _M.update(suit)
     sl: row(nil, -20)
     suit: Label(label, left, sl: row(200, 25))
     suit: Slider(slider,  sl: row(250, 14))
+    sl: col(20, 20)
+    suit: Label(subs[frame].name, sl: col(300, 20))
   end
   
 end

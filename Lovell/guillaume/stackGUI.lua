@@ -5,7 +5,7 @@
 local _M = require "guillaume.objects" .GUIobject()
 
   _M.NAME = ...
-  _M.VERSION = "2026.11.06"
+  _M.VERSION = "2026.11.28"
   _M.DESCRIPTION = "GUI - stack, view each frame"
 
 -- 2025.01.22  Version 0
@@ -21,6 +21,7 @@ local _M = require "guillaume.objects" .GUIobject()
 -- 2026.07.24  lazy calculation of subframe gradients
 -- 2026.09.02  always show count of found and matched stars
 -- 2026.11.06  -- force a stack reload if any change to omitted subs
+-- 2026.11.28  add filename to bottom of display
 
 
 require "logger" (_M)
@@ -198,7 +199,8 @@ local function panel(subframe)
     suit: Label('', row())    -- maintain spacing of epoch label below
     suit: Label('', row())
   end
-  suit: Label(epoch, Loptions, row(300,20))
+  suit: Label(epoch, Loptions, row(220,20))
+  suit: Label(name, col(300, 20))
 end
 
 -- vertical scroll

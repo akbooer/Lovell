@@ -223,8 +223,8 @@ function plugin: draw(suit)
   suit: Label('FL (mm)', Lopt, x + W2 + 10, y, W2, 20)
   
   x,y, w,h = sl: row(W2, H)
-  suit: Input(self.pixelsize, x, y, w - 10,h)
-  suit: Input(self.focal_len, x + W2 + 10, y, w - 10,h)
+  suit: Typeable(self.pixelsize, x, y, w - 10,h)
+  suit: Typeable(self.focal_len, x + W2 + 10, y, w - 10,h)
   
   RUN = suit: Button("Solve with ASTAP", sl: row(W, H)) .hit 
   

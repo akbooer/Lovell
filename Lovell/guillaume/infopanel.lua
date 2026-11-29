@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.11.12",
+    VERSION = "2026.11.27",
     AUTHOR = "AK Booer",
     DESCRIPTION = "info panel for main display",
   }
@@ -22,6 +22,7 @@ local _M = {
 -- 2026.11.08  clear object name field on right-click
 -- 2026.11.09  use love.event rather than pager thread
 -- 2026.11.12  use new Typeable object (for input text clear)
+-- 2026.11.27  add Help button to access online documentation
 
 
 require "logger" (_M)
@@ -181,13 +182,24 @@ function _M.update(suit, image)
     suit:Label(ses_notes, Toptions, row(margin - 20, 50))
   end
 
-  -- settings and time
+  -- settings, help, and time
  
   layout:reset(w - margin + 10, h - 125, 10, 10)             -- position the layout origin...
   layout: row(10, 10)
-  if suit: Button("Settings", layout: row(margin - 20, 30)) .hit then
+  local x,y = row(0, 30)
+  
+  local showHelp = controls.settings.showHelp
+  if suit: Button("Settings", x, y, showHelp and  115 or (margin - 20), 30) .hit then
     le.push ("page", "settings")
   end
+
+  if showHelp then 
+    if suit: Button("Help >>", x+120, y, 80, 30) .hit then
+      local url = "https://akbooer.github.io/Lovell/"
+      love.system.openURL(url)
+    end    
+  end
+
   layout: row(20, 50)
   suit: Label(os.date "%a  %H:%M", Moptions, layout: col(80,50))
   

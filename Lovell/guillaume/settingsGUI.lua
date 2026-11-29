@@ -24,7 +24,6 @@ local _M = require "guillaume.objects" .GUIobject()
 -- 2026.10.08  add default stretch setting
 -- 2026.11.09  use love.event rather than pager thread
 -- 2026.11.12  use new Typeable widget to clear text input
--- 2026.11.26  redact "retain controls" option (reopenedd issue #22)
 
 
 local _log = require "logger" (_M)
@@ -46,6 +45,7 @@ local obs = controls.obs_notes
 local stack_default = {selected = 1, id = "Default stack: ", unpack(controls.stackOptions)}   -- clone stack options menu
 local stretch_default = {selected = 1, id = "Default stretch: ", unpack(controls.gammaOptions)}   -- clone stack options menu
 local retainControls = {text = "retain controls"}
+local showHelp = {text = "show help"}
 local Lalign = {align = "left"}
 
 
@@ -94,7 +94,7 @@ local coords = {}
 local ditto = _G.READONLY {}
 
   
-coords.stickies = layout: cols {pos = {120, 80}, padding = {20, 0}, {200, 30}, ditto, {200, 25}}
+coords.stickies = layout: cols {pos = {120, 80}, padding = {20, 0}, {200, 30}, ditto, {200, 25}, ditto}
 --coords.stickies = layout: cols {pos = {120, 80}, padding = {20, 0}, {200, 30}, ditto }
 
 local function stickies()  
@@ -103,19 +103,23 @@ local function stickies()
   stack_default.selected = settings.stacking or 1
   stretch_default.selected = settings.stretch or 1
   retainControls.checked = settings.retainControls
+  showHelp.checked = settings.showHelp
   
   -- possible update
   widgets {
       coords = coords.stickies,
       {stack_default},
       {stretch_default},
-      {retainControls}
+      {retainControls},
+      {showHelp},
     }
   
   -- save any changes
   settings.stacking = stack_default.selected
   settings.stretch = stretch_default.selected  
-  settings.retainControls = retainControls.checked or nil
+  -- 'false', not 'nil', ensures these are written (and read) in settings file 
+  settings.retainControls = retainControls.checked or false
+  settings.showHelp = showHelp.checked or false
 end
 
 

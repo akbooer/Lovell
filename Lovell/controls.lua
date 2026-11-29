@@ -125,6 +125,7 @@ controls = {
     
     settings =  {
         retainControls =  false,
+        showHelp = true,
         signature = {text = "made with Lövell"},
         stacking  = 1,                    -- default stacking option
         latitude  = {text = '51.5'},      -- defaults are approximation to Greenwich...
@@ -174,7 +175,7 @@ end
 
 function controls: plugin_reset()
   if not self.settings.retainControls then
-    plugins: reset()      -- issue #22, this may cause a reload
+    plugins: reset()      -- this may cause a reload (so shouldn't be called by RELOAD! issue #22, reload loop)
   end
 end
 
