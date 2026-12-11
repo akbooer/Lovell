@@ -5,7 +5,7 @@
 local _M = require "guillaume.objects" .GUIobject()
 
   _M.NAME = ...
-  _M.VERSION = "2026.09.29"
+  _M.VERSION = "2026.12.07"
   _M.DESCRIPTION = "GUI - processing/plugins configuration"
 
 local _log = require "logger" (_M)
@@ -15,6 +15,8 @@ local _log = require "logger" (_M)
 -- 2025.06.12  improve layout handling
 
 -- 2026.07.05  renamed processingGUI, with completely different layout, using plugins
+-- 2026.12.07  add link to profiles database
+
 
 local sorted = require "utils" .sorted
 local plugins = require "plugins"
@@ -23,6 +25,7 @@ local DaD   = suit: DragAndDrop()       -- actually, a SUIT-able extension
 
 local love = _G.love
 local lg = love.graphics
+local le = love.event
 
 local layout = suit.layout
 local row, col = _M.rowcol(layout)
@@ -154,6 +157,10 @@ This column shows interesting information (possibly).
 Clears all Dynamic Plugins from the workflow column.
 ]],
 
+    ["Profiles..."] = [[
+Go to profiles database.
+]],
+
     ["Factory Reset"] = [[Reverts the workflow to initial factory settings.
 ]],
  } 
@@ -204,17 +211,19 @@ local function columnTitle(name, width)
   if button.hovered and not dragging then 
     info(name, Title[name]) 
   end
-  row()
   return button
 end
 
 local function static_plugins (plugins)
   columnTitle [[Static Plugins]]
+  row()
   
   for name, plugin in sorted(plugins) do
-    if plugin.static then 
+    -- Chroma plugins have special treatment because there are multiples
+    if plugin.static and name ~= "chroma" then 
       local id = plugin.id
-      id = id == "Chroma" and ("Chroma (" .. name:upper() .. ")") or id
+      id = (id == "Chroma") and ("Chroma (" .. name:upper() .. ")") 
+          or (id: sub(1,1) == ' ') and "Chroma" or id
       if Ghost(id, row()) .hovered and not dragging then
         info(name)
       end
@@ -225,6 +234,7 @@ end
 
 local function destinations(target)
   columnTitle [[Workflow]]
+  row()
 
   for i in ipairs(target) do
     local dest = target_opt[i] or {}    -- unique IDs
@@ -240,6 +250,14 @@ local function destinations(target)
     sequence: clear_all()
     PPsequence()
   end
+
+  row(0,10)
+  
+  if columnTitle [[Profiles...]] .hit then
+    le.push("page", "database, profiles")
+  end
+  
+  row(0,10)
   
   if columnTitle [[Factory Reset]] .hit then
     DaD: Clear()
@@ -251,6 +269,7 @@ end
  
 local function dynamic_plugins(menu)
   columnTitle [[Dynamic Plugins]]
+  row()
   
   for i, name in ipairs(menu) do
     local plugin = plugins[name]
@@ -292,6 +311,7 @@ function _M.update(dt)
   
   layout:reset(column[4], rows[1], 100, 10)
   columnTitle ([[Info]], 550)
+  row()
    
   -- DaD internals updated to be in sync with sequence[] 
   DaD: Clear()

@@ -458,6 +458,7 @@ local Controllable do
     local active = info.active
     local drawer = info.shortcut and drawButton or nil
     local colour = info._pin.checked and selected or nil
+    
     local button = core: Button(id, {draw = drawer, color = colour}, x,y, w,h)
     
     local latency = opt.latency or info.latency or 0.4   -- hover latency in seconds

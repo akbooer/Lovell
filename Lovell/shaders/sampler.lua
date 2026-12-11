@@ -5,7 +5,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.07.18",
+    VERSION = "2026.11.30",
     AUTHOR = "AK Booer",
     DESCRIPTION = "Sampler - extract pixels from image at given coordinates",
   }
@@ -19,6 +19,7 @@ local lg = love.graphics
 
 -- 2026.07.18  Version 0, using instanced mesh sampling and FFI data retrieval
 -- 2026.07.21  use getSystemLimits(), reuse oneD and vertices if right-sized
+-- 2026.11.30  sample() now returns {r, g, b, a}
 
 
 local MAX = lg.getSystemLimits() .texturesize    -- maximum number of sample points
@@ -60,7 +61,7 @@ local vertices = {}
 local meshFormat = { {"VertexPosition", "float", 2}, {"PointIndex", "float", 1}}
 
 
-local function sample(image, coords)
+local function sample(_, image, coords)
     local N = #coords
     if N > MAX then
       error("number of coordinates %d exceeds system limit of %d" % {N, MAX}, 2)
@@ -115,7 +116,7 @@ local function sample(image, coords)
     lg.setShader()
     lg.pop()
  
-    return r, g, b, a
+    return {r, g, b, a}
 end
 
 

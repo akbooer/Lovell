@@ -21,24 +21,40 @@ For spreadsheet tables:
 
 Command- or Ctrl- depending on operating system:
 
-| ⌘-Key | Action |
-| :----: | -------- | 
-| C | Calibration masters database | 
-| D | DSO database |
-| E | Eyepiece mode |
-| F | FITS headers |
-| L | Landscape mode |
-| O | Observations database |
-| P | Plugin workflow editor |
-| S | Settings page |
-| V | View stack of subs |
+| ⌘-Key | Action | 
+| :----: | -------- |
+ A | 
+ B | 
+ C | Calibration masters database | 
+ D | DSO database |
+ E | Eyepiece mode |
+ F | FITS headers |
+ G | 
+ H | Hides app window (MacOS)
+ L | Landscape mode |
+ M | Minimize window to dock (MacOS)
+ N | 
+ O | Observations database |
+ P | Plugin workflow editor |
+ Q | Quit 
+ R | 
+ S | Settings page |
+ T | Toggle Eyepiece/Landscape mode 
+ U |
+ V | View stack of subs |
+ W | Close Window
+ X |
+ Y |
+ Z |  
+ 
 
 
 ## Page-dependent Shortcuts
 
+### Main Display
+
 | ⌘-Key | Action |
 | :----: | -------- | 
-| T | Toggle between Eyepiece and Landscape mode |
 | 7 | Scale to fill screen, possibly cropping one axis |
 | 8 | Scale to fill screen, possibly leaving a margin |
 | 9 | Fit to margins between control and information panels|

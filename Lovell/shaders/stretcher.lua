@@ -4,12 +4,12 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.10.09",
+    VERSION = "2026.12.03",
     AUTHOR = "Martin Meredith / AK Booer",
     DESCRIPTION = "stretches of various sorts on final stack",
   }
 
-local _log = require "logger" (_M)
+require "logger" (_M)
 
 -- 2024.10.18  Version 0, copied from Jocular stretches
 -- 2024.11.12  add modgamma() and the rest!
@@ -22,6 +22,7 @@ local _log = require "logger" (_M)
 -- 2026.10.04  add 'luminance' / 'chrominance' checkboxes to gamma options
 -- 2026.10.07  scale stretch parameters to map median level to 0.09 at default stretch level
 -- 2026.10.09  add Lua implementations and use numerical solver for target background levels
+-- 2026.12.03  move options menu to stretch plugin
 
 
 local vector = require "lib.vector"
@@ -34,19 +35,15 @@ local lg = require "love.graphics"
 local eps = 1e-6;
 local GREY_SKY = 0.09
 
-local luminance   = {checked = false, action = nil, text = "protect RGB"}   -- Lupton processing
 
 --[[
 
   Dual implementation of each of the stretch functions (in GLSL and Lua) allows both statistic value adjustments
   between cascaded stretches, and the inversion of the stretch parameter to achieve a given level.
+  (Sometime explicit, sometimes solved numerically.)
   
 --]]
-_M.gammaOptions = {"MidTone", "Asinh", "Hyper", "Gamma", "ModGamma", "Log", "Linear",
-                      '-'..('–'): rep(20),            -- unselectable divider
-                      luminance,                      -- special checkbox
-                      luminance   = luminance,
-                      id = "Stretch: ", selected = 1, default = 1}
+
 
 -------------------------
 

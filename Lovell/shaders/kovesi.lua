@@ -35,7 +35,7 @@ local KovesiBlur_1D = lg.newShader [[
 uniform float u_stepScale;   
 uniform vec2 u_dir;        
 
-vec4 effect(vec4 color, sampler2D tex, vec2 tc, vec2 _) {
+vec4 effect(vec4 color, Image tex, vec2 tc, vec2 _) {
     vec2 texelSize = 1.0 / vec2(textureSize(tex, 0));     // 0 is mipmap level
     vec2 offset = texelSize * u_stepScale * u_dir;
 

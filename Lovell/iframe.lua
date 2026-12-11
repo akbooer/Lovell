@@ -4,7 +4,7 @@
 
 local _M = {
   NAME = ...,
-  VERSION = "2026.11.10",
+  VERSION = "2026.11.30",
   AUTHOR = "AK Booer",
   DESCRIPTION = "Image frame wrapper / reader for FITS files",
 }
@@ -18,6 +18,7 @@ local love = _G.love
 
 -- 2026.10.24  add k.FOCALLEN to frame
 -- 2026.11.10  add k.XPIXSZ to frame
+-- 2026.11.30  use filter keyword FILTER in preference to parsed filename element
 
 
 local _log = require "logger" (_M)
@@ -115,7 +116,7 @@ function _M.read(folder, filename, mountpoint, skip_data)
     keywords = keywords,          -- extracted from headers
     
     subtype = subtype: lower(),   -- bias, dark, light, flat, etc...
-    filter = filter: upper(),     -- L, R, G, B, ...
+    filter = ((k["FILTER"] == 1) and k["FILTER"] or filter): upper(),     -- L, R, G, B, ...
     focallen = tonumber(k.FOCALLEN),
     pixelsize = tonumber(k.XPIXSZ),
 

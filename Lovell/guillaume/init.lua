@@ -163,6 +163,7 @@ local special = {
 
 
 local cmd = {
+  b = function() pageSet "database, profiles" end,                    -- bundled plugin parameters
   c = function() pageSet "database, calibration" end,
   d = function() pageSet "database, dso" end,
   e = function() pageSet "main";    eyepiece.checked = true end,

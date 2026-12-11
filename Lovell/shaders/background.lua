@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.10.15",
+    VERSION = "2026.11.30",
     DESCRIPTION = "background gradient and black/white point estimation",
   }
 
@@ -33,13 +33,14 @@ local _M = {
 -- 2026.08.28  restructure, adding quartiles(), to remove redundant calculations
 -- 2026.09.09  use closed-form fitPlane() solver rather than generic matrix least-squares
 -- 2026.10.15  add min, max to background stats
+-- 2026.11.30  workflow: sampler() now returns table {r, g, b, a}
 
 
 local _log = require "logger" (_M)
 
 --local ffi = require "ffi"
 
-local sample    = require "shaders.sampler"
+--local sample    = require "shaders.sampler"
 local fitPlane  = require "lib.solver" .fitPlane
 local matrix    = require "lib.matrix"
 local vector    = require "lib.vector"
@@ -122,7 +123,7 @@ local function background_calc(workflow, input, quiet)
   if not quiet then 
     _log ("sampling %d image channels..." % channelCount)
   end
-  local rgba = {sample(input, coords)}    -- returns R G B A channels separately
+  local rgba = workflow: sampler(input, coords)
    
   local BP, WP, MEDIAN = vector{0,0,0,0}, vector{1,1,1,1}, vector{0,0,0,0}
   local QUARTILES, MAD = {}, vector{0,0,0,0}

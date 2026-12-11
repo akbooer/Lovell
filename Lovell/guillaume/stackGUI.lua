@@ -200,7 +200,7 @@ local function panel(subframe)
     suit: Label('', row())
   end
   suit: Label(epoch, Loptions, row(220,20))
-  suit: Label(name, col(300, 20))
+  suit: Label(name, col(500, 20))
 end
 
 -- vertical scroll

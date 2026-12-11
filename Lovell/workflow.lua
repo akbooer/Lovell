@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.10.12",
+    VERSION = "2026.11.30",
     AUTHOR = "AK Booer",
     DESCRIPTION = "workflow utilities",
   }
@@ -45,6 +45,7 @@ local _M = {
 -- 2026.08.01  add get_balanced_chroma()
 -- 2026.08.03  require .new {name = name, format = fmt}
 -- 2026.10.12  add profiling
+-- 2026.11.30 add sampler and include in profiling
 
 
 local _log = require "logger" (_M)
@@ -61,6 +62,8 @@ local mipblur     = require "shaders.mipblur"
 local stretcher   = require "shaders.stretcher"
 local calibrator  = require "shaders.calibrator"
 local tetrad      = require "shaders.lodGaussian"
+local sampler     = require "shaders.sampler"
+
 
 local plugins     = require "plugins"
 
@@ -76,6 +79,7 @@ local dispatch = {
     tetrad = {fct = tetrad},
     background = {fct = background},
     starfinder = {fct = starfinder},
+    sampler = {fct = sampler},
   }
 
 local profiles = profiler(10e-6)    -- ignore anything under 10 microseconds
@@ -390,6 +394,7 @@ function _M.new(info)
     mipblur   = profile "mipblur",
     kovesi    = profile "kovesi",
     tetrad    = profile "tetrad",
+    sampler   = profile "sampler",
     
     -- local methods
     

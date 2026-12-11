@@ -54,7 +54,9 @@ local DRAGGING            -- drag the image
 
 
 function controls.anyChanges()
-  return (suit:anyActive() and not DRAGGING) or suitable.anyReset()
+  local reprocess = controls.reprocess
+  controls.reprocess = false
+  return (suit:anyActive() and not DRAGGING) or suitable.anyReset() or reprocess
 end 
  
 

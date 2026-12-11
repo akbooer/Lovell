@@ -5,7 +5,7 @@
 local _M = require "guillaume.objects" .GUIobject(...)
 
   _M.NAME = ...
-  _M.VERSION = "2026.11.09"
+  _M.VERSION = "2026.12.05"
   _M.DESCRIPTION = "control panel for main display"
 
 require "logger" (_M)
@@ -15,6 +15,8 @@ require "logger" (_M)
 -- 2026.09.25  use plugins.process_sequence() iterator
 -- 2026.10.18  use controls.option to detect option key(s)
 -- 2026.11.09  use love.event rather than pager thread
+-- 2026.12.03  use chroma plugin to display different chroma menus
+-- 2026.12.05  label panel pin/unpin
 
 
 local controls  = require "controls"
@@ -71,11 +73,15 @@ function _M.update(suit, controls, image)
     new_row = not new_row
   end
 
+  -- TODO: further tidy up this positioning, using place(name, x,y, ...)
   layout:reset(10,10)             -- position the layout origin...
   layout:padding(10,5)           -- ...and put extra pixels between cells in each direction
-    
-  suit:Checkbox(pin_controls, layout:row(20, 20))
   
+  if suit:Checkbox(pin_controls, layout:row(20, 20)) .hovered then
+    layout: push(25, 10)
+    suit: Label("pin/unpin", layout: col(80, 16))
+    layout: pop()
+  end
 
   suit: Plugin ("channel", row(W,Hb))
   x,y = row()
@@ -84,7 +90,7 @@ function _M.update(suit, controls, image)
   
 --  row(0,0)
   
-  suit: Choosable(controls.gammaOptions, {id = '  ', shortcut= "G"}, x + Wh + 2, y, w, h)
+  suit: Plugin("stretch" , {id = '  '}, x + Wh + 2, y, w, h)
   
   suit: Plugin("luminance", x,y, w,h)
  
@@ -92,9 +98,9 @@ function _M.update(suit, controls, image)
 
 --  row(0,0)
   x,y = row()
-  suit: Choosable(controls.palette, {id = ' '}, x + Wh + 2, y, w, h)
+  suit: Plugin("chroma", x + Wh + 2, y, w, h)
   
-  local chroma = controls.palette: get()    -- selected chroma workflow name
+  local chroma = controls.chroma: get()    -- selected chroma workflow name
   suit: Plugin(chroma, x,y, w,h)
   
   row(0,5)

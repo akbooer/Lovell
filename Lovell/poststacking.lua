@@ -4,7 +4,7 @@
 
 local _M = {
   NAME = ...,
-  VERSION = "2026.10.26",
+  VERSION = "2026.12.03",
   AUTHOR = "AK Booer",
   DESCRIPTION = "poststack processing (background, stretch, scnr, ...)",
 }
@@ -23,6 +23,7 @@ local _M = {
 -- 2026.09.25  use plugins.process_sequence() iterator
 -- 2026.10.21  static platesolve plugin
 -- 2026.10.26  use controls.info for background stats
+-- 2026.12.03  name change controls.palette -> controls.chroma (new chroma plugin)
 
 
 require "logger" (_M)
@@ -56,7 +57,7 @@ local function poststack(workflows)
   
   -- STRETCH
   
-  local gamma = controls.gammaOptions
+  local gamma = controls.stretch
   local selected = gamma: get()
   local stretch = l.stretch.value
   local luminance = gamma.luminance.checked    -- false means RGB mode
@@ -65,7 +66,7 @@ local function poststack(workflows)
 
   -- POST-PROCESS
 
-  local name = controls.palette: get()                -- selected chroma workflow name: rgb, sho, ...
+  local name = controls.chroma: get()                -- selected chroma workflow name: rgb, sho, ...
   workflow: plugin (name)
   
 -- CONFIGURABLE PLUGINS

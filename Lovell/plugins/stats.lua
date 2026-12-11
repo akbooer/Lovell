@@ -17,7 +17,6 @@ require "logger" (_M)
 
 local plugin = {
     id = "Statistics",
-    lum_only = {checked = false, default = false, text = "lum only", },
 }
 
 plugin.documentation = [[
@@ -43,6 +42,7 @@ function plugin: run(workflow, controls)
         {"MAD",     unpack(b.MAD)},
         {"min",     unpack(b.MIN)},
         {"max",     unpack(b.MAX)},
+--        {"inVar",   unpack(b.inVAR)},
       }
     subs = {"#subs", unpack(controls.RGBL)}
   end

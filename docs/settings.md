@@ -17,22 +17,24 @@ Some details of the optical system are settable here.  Most decent acquisition s
 
 ## Observation and Session notes
 
-Short observations notes are shown on the information panel on the main display, and cleared between observations.  The may also be shown in some snapshot format.
+Short observation notes are shown on the information panel on the main display, and cleared between observations.  The may also be shown in some snapshot formats.
 
-Short sessions notes are retained for the whole session over multiple observations and, again, shown on the main display page.
+Short session notes are retained for the whole session over multiple observations and, again, shown on the main display page.
 
 !!! tip
     Each of the above items has a **Clear** button to delete all the input, but this may also be achieved by right-clicking the input box (two-fingered click for touch input devices).
     
 ## Navigation buttons
 
-The **open log file** button uses the system's document browser to access the current session log file which is opened in a separate window.  The file is located in the Lövell's SAVE directory (see [Installation](installation.md))
+The **Log file >>** button uses the system's document browser to access the current session log file which is opened in a separate window.  The file is located in the Lövell's SAVE directory (see [Installation](installation.md))
 
-The **open snapshot folder** button provides a fast way to access previous screen snapshots stored in Lövell's SAVE directory in the **snapshots** folder.  It opens with the system file browser in a separate window.
+The **Snapshot folder >>** button provides a fast way to access previous screen snapshots stored in Lövell's SAVE directory in the **snapshots** folder.  It opens with the system file browser in a separate window.
 
-The **open masters folder** similarly opens the calibration master files folder in the SAVE directory.
+The **Masters folder >>** similarly opens the calibration master files folder in the SAVE directory.
 
-The **configure plugins** button is an internal link to the [Plugin Workflow Editor](workflows.md) page.
+The **Plugins...** button is an internal link to the [Plugin Workflow Editor](workflows.md) page.
+
+The **Plugins...** button is an internal link to the [Plugin Workflow Editor](workflows.md) page.
 
 !!! tip
     The workflow editor may also be accessed with the keyboard shortcut **command-P**.

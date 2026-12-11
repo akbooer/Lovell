@@ -4,18 +4,19 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.06.26",
+    VERSION = "2026.12.02",
     AUTHOR = "AK Booer",
     DESCRIPTION = "PLUGIN – Contrast Limited Adaptive Histogram Equalisation",
   }
 
-local _log = require "logger" (_M)
+require "logger" (_M)
 
 local love = _G.love
 local lg = love.graphics
 
 -- 2026.06.24  Version 0
--- 2026.07.03  use enternal smooth reference
+-- 2026.07.03  use external smooth reference
+-- 2026.12.02  name parameters in anticipation of saving profiles
 
 
 local claheShader = lg.newShader [[
@@ -64,14 +65,14 @@ local plugin = {
     id = "CLAHE",
     
     -- multi-scale 2, 8, 32 sigma, with clip default of .1, .2, .5
-    {id = "fine", value = 0, max = 1, default = 0, sigma = 4},
-    {id = "medium", value = 0, max = 1, default = 0, sigma = 8},
-    {id = "coarse", value = 0, max = 1, default = 0, sigma = 32},
+    fine = {id = "fine", value = 0, max = 1, default = 0, sigma = 4},
+    medium = {id = "medium", value = 0, max = 1, default = 0, sigma = 8},
+    coarse = {id = "coarse", value = 0, max = 1, default = 0, sigma = 32},
 
     -- ids are unique from above (trailing space)
-    {id = "fine ",   value = 0.1, min = 1e-3, max = 0.2, default = 0.1},
-    {id = "medium ",  value = 0.2, min = 1e-3, max = 0.4, default = 0.2},
-    {id = "coarse ", value = 0.5, min = 1e-3, max = 1.0, default = 0.5},
+    Lfine = {id = "fine ",   value = 0.1, min = 1e-3, max = 0.2, default = 0.1},
+    Lmedium = {id = "medium ",  value = 0.2, min = 1e-3, max = 0.4, default = 0.2},
+    Lcoarse = {id = "coarse ", value = 0.5, min = 1e-3, max = 1.0, default = 0.5},
     
     documentation = [[
 Contrast Limited Adaptive Histogram Equalisation.  
@@ -82,13 +83,16 @@ The three scales correspond to structures of around 4, 8, and 32 pixels.]]
     
   }
 
+local contrast = {"fine", "medium", "coarse"}
+local limits = {"Lfine", "Lmedium", "Lcoarse"}
+
 function plugin:run(workflow)
   local shader = claheShader
   
-  for i = 1, 3 do
-    local strength = self[i].value
-    local sigma = self[i].sigma 
-    local limit = self[i + 3].value
+  for i, name in ipairs(contrast) do
+    local strength = self[name].value
+    local sigma = self[name].sigma 
+    local limit = self[limits[i]].value
     
     if strength > 0 then
       workflow: save "temp"                 -- original input
@@ -113,14 +117,14 @@ function plugin:draw(suit)
   suit: Label('', sl: row(W, 10))
   suit: Label("multiscale contrast", sl: row(W, 20)) 
   sl: row(W, 0)
-  for i = 1, 3 do
-    suit: Slideable(self[i], sl:row(W, 10))
+  for _, name in ipairs(contrast) do
+    suit: Slideable(self[name], sl:row(W, 10))
   end
     
   sl: row(W, 5)
   suit: Label("contrast limits", sl: row(W, 10)) 
-  for i = 1, 3 do
-    suit: Slideable(self[i + 3], sl:row())
+  for _, name in ipairs(limits) do
+    suit: Slideable(self[name], sl:row())
   end
   
 end

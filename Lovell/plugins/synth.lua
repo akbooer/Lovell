@@ -4,7 +4,7 @@
 
 local _M = {
   NAME = ...,
-  VERSION = "2026.10.14",
+  VERSION = "2026.12.08",
   AUTHOR = "AK Booer",
   DESCRIPTION = "PLUGIN – Synthetic luminance from RGB",
 }
@@ -15,6 +15,7 @@ local _log = require "logger" (_M)
 -- 2026.09.22  remove colour gradient, retaining only luminance
 -- 2026.09.30  adjust defaults for synthetic lum RGB ratios
 -- 2026.10.14  use workflow.wstack for the stack workflow
+-- 2026.12.08  add 'smooth' keyword to v_plane_baseline in parameter (issue #26, thanks @MurrayVK3)
 
 
 local love = _G.love
@@ -82,7 +83,7 @@ local lrgb = lg.newShader ([[
 
     const float eps = 1.0e-6;
     
-    in vec4 v_plane_baseline;
+    smooth in vec4 v_plane_baseline;
 
   vec4 effect(vec4 color, Image tex, vec2 tc, vec2 _) {
       

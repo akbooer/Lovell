@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.11.27",
+    VERSION = "2026.12.05",
     AUTHOR = "AK Booer",
     DESCRIPTION = "info panel for main display",
   }
@@ -23,6 +23,7 @@ local _M = {
 -- 2026.11.09  use love.event rather than pager thread
 -- 2026.11.12  use new Typeable object (for input text clear)
 -- 2026.11.27  add Help button to access online documentation
+-- 2026.12.05  label panel pin/unpin
 
 
 require "logger" (_M)
@@ -88,7 +89,11 @@ function _M.update(suit, image)
   layout:padding(10,10)                 -- ...and put extra pixels between cells in each direction
 
   layout: push (w - 30, 10)
-  suit:Checkbox(pin_info, {id = "pin_info"}, row(20, 20))
+  if suit:Checkbox(pin_info, {id = "pin_info"}, row(20, 20)) .hovered then
+    layout: push(w - 105, 10)
+    suit: Label("pin/unpin", layout: col(80, 16))
+    layout: pop()
+  end
   layout: pop()
   
   suit:Typeable(controls.object, Ioptions, row(margin - 20, 30))

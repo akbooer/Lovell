@@ -300,7 +300,7 @@ local mode = {
         READ = Reader,
         }
 
-function mode: set(new_mode)
+function mode: exec(new_mode)
   if not new_mode then return end
   if new_mode == "RELOAD" then
     self[self.MODE] :reload()
@@ -331,7 +331,7 @@ repeat
   
   local command, newfolder = get_message()    -- possibly get a messsage
   
-  mode: set(command)                          -- possibly change mode
+  mode: exec(command)                         -- possibly change mode
   
   mode: directory(newfolder)                  -- possibly update directory
   

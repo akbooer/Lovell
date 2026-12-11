@@ -5,7 +5,7 @@
 local _M = require "guillaume.objects" .GUIobject()
 
   _M.NAME = ...
-  _M.VERSION = "2026.11.12"
+  _M.VERSION = "2026.11.29"
   _M.DESCRIPTION = "GUI - settings, session and observation info"
 
 -- 2024.11.28  Version 0
@@ -24,6 +24,7 @@ local _M = require "guillaume.objects" .GUIobject()
 -- 2026.10.08  add default stretch setting
 -- 2026.11.09  use love.event rather than pager thread
 -- 2026.11.12  use new Typeable widget to clear text input
+-- 2026.11.29  change external link labels
 
 
 local _log = require "logger" (_M)
@@ -42,8 +43,6 @@ local settings = controls.settings
 local ses = controls.ses_notes
 local obs = controls.obs_notes
 
-local stack_default = {selected = 1, id = "Default stack: ", unpack(controls.stackOptions)}   -- clone stack options menu
-local stretch_default = {selected = 1, id = "Default stretch: ", unpack(controls.gammaOptions)}   -- clone stack options menu
 local retainControls = {text = "retain controls"}
 local showHelp = {text = "show help"}
 local Lalign = {align = "left"}
@@ -92,13 +91,20 @@ end
 
 local coords = {}
 local ditto = _G.READONLY {}
+local stack_default, stretch_default
 
   
 coords.stickies = layout: cols {pos = {120, 80}, padding = {20, 0}, {200, 30}, ditto, {200, 25}, ditto}
 --coords.stickies = layout: cols {pos = {120, 80}, padding = {20, 0}, {200, 30}, ditto }
 
 local function stickies()  
- 
+
+  -- first-time init
+  stack_default = stack_default or        -- clone stack options menu
+          {selected = 1, id = "Default stack: ", unpack(controls.stackOptions)}
+  stretch_default = stretch_default or    -- clone stretch options menu
+          {selected = 1, id = "Default stretch: ", unpack(controls.stretch)}
+          
  -- get current values
   stack_default.selected = settings.stacking or 1
   stretch_default.selected = settings.stretch or 1
@@ -189,25 +195,25 @@ end
 local function buttons()
   
   layout: reset(120, 400, 20, 0)
-  if suit:Button("open log file", col(200, 40)) .hit then
+  if suit:Button("Log file >>", col(200, 40)) .hit then
     local url = "file://%s/Lövell.log"
     _log "open log file"
     love.system.openURL(url % love.filesystem.getSaveDirectory())
   end
   
-  if suit:Button("open snapshot folder", col()) .hit then
+  if suit:Button("Snapshot folder >>", col()) .hit then
     local url = "file://%s/snapshots"
     _log "open snapshot folder"
     love.system.openURL(url % love.filesystem.getSaveDirectory())
   end  
   
-  if suit:Button("open masters folder", col()) .hit then
+  if suit:Button("Masters folder >>", col()) .hit then
     local url = "file://%s/masters"
     _log "open Masters folder"
     love.system.openURL(url % love.filesystem.getSaveDirectory())
   end
   
-  if suit:Button("configure plugins", col()) .hit then
+  if suit:Button("Configure Plugins...", col()) .hit then
     le.push ("page", "process")
   end 
   

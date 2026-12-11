@@ -81,7 +81,7 @@ local plugin = {
     id = "GHS",
     lum = {checked = true, text = "luminance mode"},
     D  = {id = "D stretch", value = 0, default = 0, max = 20, format = "%0.3f"},
-    b  = {id = "b local intensity", value = 10, default = 0, max = 15, format = "%0.3f"},
+    b  = {id = "b local intensity", value = 10, default = 10, max = 15, format = "%0.3f"},
     SP  = {id = "SP symmetry pt", value = GREY_SKY, default = GREY_SKY, format = "%0.3f"},
     HP  = {id = "HP highlight", value = 1, default = 1, format = "%0.3f"},
     LP  = {id = "LP lowlight", value = 0, default = 0, format = "%0.3f"},

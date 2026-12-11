@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.11.26",
+    VERSION = "2026.11.29",
     AUTHOR = "AK Booer",
     DESCRIPTION = "observations and sessions database manager",
   }
@@ -26,6 +26,7 @@ local _M = {
 -- 2026.11.12  add show_observations(name) to set object filter name
 -- 2026.11.14  use "double" hit on spreadsheet to load observation
 -- 2026.11.26  use controls: plugin_reset() as partial solution, here, of issue #22 (reload loop)
+-- 2026.11.29  change Open Folder label to indicate external link
 
 
 local _log, _err = require "logger" (_M)
@@ -41,6 +42,8 @@ local newTimer = utils.newTimer
 local love = _G.love
 local le = love.event
 local lf = love.filesystem
+local lg = love.graphics
+local ls = love.system
 
 local empty = _G.READONLY {}
 
@@ -312,18 +315,17 @@ function _M.update(suit, status)    -- status of the spreadsheet widget
   local name, folder = current[1] or '', current[12] or ''
   
   layout: reset(550,20, 10,10)
---  if suit: Button("Load Observation", layout: col(150, 30)) .hit or DOUBLE then
   if suit: Button("Load Observation", layout: col(150, 30)) .hit or status.hit == "double" then
     le.push ("target", {"READ", current})     -- send the whole metadata
     controls: plugin_reset()                  -- solving issue #22
     le.push ("page", "main" )                 -- switch to main display
   end
   
-  local h = love.graphics.getHeight()
+  local h = lg.getHeight()
   suit: Label(name, Loptions, layout: col(250, 30))
   if folder and #folder > 0 then
-    if suit: Button("Go To Folder:", 20, h - 50, 180, 30) .hit then
-      love.system.openURL ("file://" .. folder)
+    if suit: Button("Go To Folder >>", 20, h - 50, 180, 30) .hit then
+      ls.openURL ("file://" .. folder)
     end
     suit: Label(folder, Loptions, 220, h - 50, 550, 30)
   end

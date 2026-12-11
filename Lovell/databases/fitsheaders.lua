@@ -82,7 +82,7 @@ function _M.update(suit)
     suit: Label(label, left, sl: row(200, 25))
     suit: Slider(slider,  sl: row(250, 14))
     sl: col(20, 20)
-    suit: Label(subs[frame].name, sl: col(300, 20))
+    suit: Label(subs[frame].name, sl: col(500, 20))
   end
   
 end

@@ -4,12 +4,12 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.10.12",
+    VERSION = "2026.12.02",
     AUTHOR = "AK Booer",
     DESCRIPTION = "PLUGIN – APF-R sharpening [Kaltseis 2015]",
   }
 
-local _log = require "logger" (_M)
+require "logger" (_M)
 
 
 -- 2024.11.07  Version 0, @akbooer
@@ -19,6 +19,7 @@ local _log = require "logger" (_M)
 -- 2026.06.27  split into separate plugin, add separate controls for each scale
 -- 2026.07.04  use workflow:shadeWith()
 -- 2026.10.12  delay saving workflow.temp until first active sharpening (more efficient)
+-- 2026.12.02  name parameters in anticipation of saving profiles
 
 
 local love = _G.love
@@ -127,11 +128,10 @@ APFR.pipeline = {
 
 local plugin = {
     id = "Sharpen",    -- "APF-R", 
---    indent = 0,
   
-    {id = " fine",   value = 0.0, max = 1, default = 0, sigma = 2,  sensitivity = 20},
-    {id = " medium", value = 0.0, max = 1, default = 0, sigma = 8,  sensitivity = 10},
-    {id = " coarse", value = 0.0, max = 2, default = 0, sigma = 32, sensitivity = 5},
+    fine = {id = " fine",   value = 0.0, max = 1, default = 0, sigma = 2,  sensitivity = 20},
+    medium = {id = " medium", value = 0.0, max = 1, default = 0, sigma = 8,  sensitivity = 10},
+    coarse = {id = " coarse", value = 0.0, max = 2, default = 0, sigma = 32, sensitivity = 5},
 
   documentation = [[The APF-R (Absolute Point of Focus Reduction or simply Absolute Point of Focus) method was invented and developed by Christoph Kaltseis, an Austrian astrophotographer.
   
@@ -142,12 +142,14 @@ There is an official APF-R Plugin for Adobe Photoshop.  This is a simplified imp
   } 
   
 
+local names = {"fine", "medium", "coarse"}
+
 function plugin:run(workflow, ...)
   
   local temp_saved      -- flag
   
-  for i = 1, 3 do
-    local sharpen = self[i].value
+  for _, name in ipairs(names) do
+    local sharpen = self[name].value
     if sharpen > 0.02 then
       
       if not temp_saved then
@@ -157,13 +159,13 @@ function plugin:run(workflow, ...)
       
       workflow: save "temp1"                -- current image
       workflow: newInput "temp"             -- reference image for blurring
-      workflow: gaussian(self[i].sigma)
+      workflow: gaussian(self[name].sigma)
     
       workflow: newInput "temp1"
       workflow: shadeWith (apfr, {
                   u_smoothReference = workflow["output"],   -- this is OK, since temp1 is new input, not previous output
                   u_sharpenFactor = sharpen,
-                  u_sensitivity = self[i].sensitivity})
+                  u_sensitivity = self[name].sensitivity})
     end
   end
   
@@ -176,8 +178,8 @@ function plugin: draw(suit)
   local W = 180 - 20
   suit: Label("multiscale sharpen", sl:row(W, 20))
       
-  for i = 1, 3 do
-    suit: Slideable(self[i], sl:row(W, 10))
+  for _, name in ipairs(names) do
+    suit: Slideable(self[name], sl:row(W, 10))
   end
 
 end

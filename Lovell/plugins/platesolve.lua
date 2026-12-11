@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.10.20",
+    VERSION = "2026.11.30",
     AUTHOR = "AK Booer",
     DESCRIPTION = "PLUGIN – ASTAP plate solver (requires local install)",
   }
@@ -14,6 +14,7 @@ local _log = require "logger" (_M)
 -- 2026.10.11  Version 0
 -- 2026.10.16  add button to browse Aladin
 -- 2026.10.20  add pixel size and focal length input fields
+-- 2026.11.30  change Aladin label to indicate external link
 
 
 local util = require "utils"
@@ -235,7 +236,7 @@ function plugin: draw(suit)
   suit: Label(result.rotation or '', Ropt, x,y, w,h)
   suit: Label(result.degrees or '', Wopt, x + W/2 + 2,y, w,h)
 
-  if suit: Button("View in Aladin", sl: row(W, H)) .hit then
+  if suit: Button("View in Aladin >>", sl: row(W, H)) .hit then
     local ra, dec
     local WCS, OBJECT = self.WCS, self.OBJECT
     if WCS then                                     -- platesolved coordinates...

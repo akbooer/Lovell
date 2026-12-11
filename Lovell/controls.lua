@@ -47,29 +47,9 @@ json.float ="%0.3"
 --local suitable = require "guillaume.suitable"     -- for access to reset flag
 local plugins  = require "plugins"                -- load all the plugins
 
-local gammaOptions    = require "shaders.stretcher" .gammaOptions
 local stackOptions    = require "shaders.stacker"   .stackOptions
 local BayerOptions    = require "shaders.debayer"   .BayerOptions
  
- 
-local paletteOptions  = {"RGB", "Hubble", '-––––––––––', "-SHO", "-HOO", "-HSO", 
-                          id = "Palette: ", selected = 1, default = 1, size = {100, 20}}
-
-
--------------------------------
---
--- UTILITIES
---
-
--- add get() method to option sliders (returns lower-case name of selected option)
-do
-  local function get(self) return self[self.selected]: lower() end
-  gammaOptions.get    = get
-  stackOptions.get    = get
-  BayerOptions.get    = get
-  paletteOptions.get  = get
-end
-
 
 -------------------------------
 --
@@ -84,8 +64,6 @@ controls = {
     
     reload = false,     -- flag to force a reload on page change
       
-    gammaOptions = gammaOptions,
-    palette = paletteOptions, 
     stackOptions = stackOptions,
     
     reject = {},      -- list of rejected frame filenames (TODO: move to frame?)
@@ -180,6 +158,12 @@ function controls: plugin_reset()
 end
 
 function controls: load()
+  
+  -- load the plugins
+  for name, plugin in pairs(plugins) do
+    controls[name] = plugin
+  end
+  
   local SET = controls.settings
   local SEQ = plugins.process_sequence
   
@@ -192,14 +176,19 @@ function controls: load()
   SEQ: set(SET.process_sequence)              -- update process sequence
   SEQ: set_splits(SET.split_plugins)
   
-  stackOptions.selected = SET.stacking or 1
-  gammaOptions.selected = SET.stretch or 1
+  self.stack.stack_opt.selected = SET.stacking or 1
+  self.stretch.selected = SET.stretch or 1
+  
   _log (f and "settings loaded" or "failed to load: ", err)
-  
-  for name, plugin in pairs(plugins) do
-    controls[name] = plugin
+
+  -- add get() method to option sliders (returns lower-case name of selected option)
+  do
+    local function get(self) return self[self.selected]: lower() end
+    self.stretch.get    = get
+    stackOptions.get    = get
+    BayerOptions.get    = get
+    self.chroma.get  = get
   end
-  
   
 end
 
