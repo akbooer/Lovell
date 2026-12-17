@@ -61,7 +61,7 @@ Lövell creates a set of files and folders in the SAVE Directory to hold its met
 | snapshots/    | saved PNG screenshots
 | sessions/     | one JSON file per session (day) with observation metadata
 | platesolve/   | working files for the ASTAP platesolver
-| settings/     | reserved for future use
+| settings/     | workflow parameter profiles
 | settings.json | current Lövell application defaults
 | Lövell.log    | logfile for the current (or previous) session
 

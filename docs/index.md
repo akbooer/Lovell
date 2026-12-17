@@ -4,11 +4,11 @@
 
 Lövell is an application for **Electronically-Assisted Visual Astronomy**.
 
-Lövell owes its existence to the amazing application [Jocular](https://github.com/MartinCooke/jocular), by @MartinCooke, and, to some extent, its successor, Canisp.  The main display looks a bit like Canisp, the DSO and observations catalogues are lifted almost directly from Jocular (translated from Python to Lua.)
+Lövell does not control cameras, mounts, filter wheels, or similar equipment; plenty of other applications do this, such as APT, NINA, SharpCap, SG Pro, and ASI Studio. Instead, it watches a folder for one of these applications to drop raw FITS image files into, then processes amd displays them. The usual workflow is to store each new set of observation files in its own unique folder.  Lövell maintains a database of previous observations so that they can be returned to and reprocessed with just the click of button.
 
-The novel thing about Lövell is that the image processing workflow is performed almost entirely within the GPU using code written in Open GL Shader Language.  This makes it fast... most post-stack operations are performed within one video frame update (typically 1/60 second) so all interactive adjustments intensity / colour / filtering happen almost instantly.
+The novel thing about Lövell is that the image processing workflow is performed almost entirely within the GPU using code written in Open GL Shader Language.  This makes it fast... most individual post-stack operations are performed within one video frame update (typically 1/60 second) so all interactive adjustments intensity / colour / filtering happen almost instantly.
 
-Lövell does not control cameras, mounts, filter wheels, or similar equipment; plenty of other applications do this, such as APT, NINA, SharpCap, SG Pro, and ASI Studio. Instead, it watches a folder for one of these applications to drop raw FITS image files into, then processes them. The usual workflow is to store each new set of observation files in its own unique folder.  Lövell maintains a database of previous observations so that they can be returned to and reprocessed with just the click of button.
+Lövell owes its existence to the amazing application [Jocular](https://github.com/MartinCooke/jocular), by @MartinCooke, and, to some extent, its successor, Canisp.  The main display looks a bit like Canisp, and the DSO and observations catalogues are lifted almost directly from Jocular (translated from Python to Lua.)
 
 The philosophy of Jocular — that just about everything aside from the exposure and framing of the individual incoming subs can be changed on the fly — remains central to the design: 
 

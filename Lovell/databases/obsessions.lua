@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.11.29",
+    VERSION = "2026.12.13",
     AUTHOR = "AK Booer",
     DESCRIPTION = "observations and sessions database manager",
   }
@@ -27,6 +27,7 @@ local _M = {
 -- 2026.11.14  use "double" hit on spreadsheet to load observation
 -- 2026.11.26  use controls: plugin_reset() as partial solution, here, of issue #22 (reload loop)
 -- 2026.11.29  change Open Folder label to indicate external link
+-- 2026.12.13  initial sort in reverse chronological order so latest observation appears at the top
 
 
 local _log, _err = require "logger" (_M)
@@ -153,6 +154,11 @@ function _M.load()
       end
     end
   end
+  
+  -- do initial sort in reverse chronological order so latest appear at the top
+  table.sort(observations, function(a,b) 
+        return a[4] > b[4] or a[4] == b[4] and a[5] > b[5]    -- sort by session and time 
+      end)
       
   _log(elapsed("%.3f ms, loaded %d observations from %d sessions", #observations, Nsess))
   widget = {cols = cols, col_index = col_index, tally = tally, data = observations}

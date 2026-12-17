@@ -24,7 +24,7 @@ Command- or Ctrl- depending on operating system:
 | ⌘-Key | Action | 
 | :----: | -------- |
  A | 
- B | 
+ B | Profiles database
  C | Calibration masters database | 
  D | DSO database |
  E | Eyepiece mode |

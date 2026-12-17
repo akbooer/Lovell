@@ -32,9 +32,7 @@ The **Snapshot folder >>** button provides a fast way to access previous screen 
 
 The **Masters folder >>** similarly opens the calibration master files folder in the SAVE directory.
 
-The **Plugins...** button is an internal link to the [Plugin Workflow Editor](workflows.md) page.
-
-The **Plugins...** button is an internal link to the [Plugin Workflow Editor](workflows.md) page.
+The **Plugins...** button is an internal link to the [Plugin Workflow Editor](workflow.md) page.
 
 !!! tip
     The workflow editor may also be accessed with the keyboard shortcut **command-P**.

@@ -4,7 +4,7 @@
 
 local _M = {
     NAME = ...,
-    VERSION = "2026.11.12",
+    VERSION = "2026.12.12",
     AUTHOR = "AK Booer",
     DESCRIPTION = "compose and save snapshots",
   }
@@ -23,6 +23,7 @@ local _M = {
 -- 2026.10.18  use controls.option to detect option key(s)
 -- 2026.10.25  use controls.subs rather than access to stack
 -- 2026.11.12  correct exposure annotation
+-- 2026.12.12  increase snapshot image resolution
 
 
 local _log = require "logger" (_M)
@@ -49,6 +50,8 @@ local path = "snapshots/%s_%s_%x.png"   -- target, session, current epoch in hex
 local eyepiece                            -- true if in eyepiece mode
 
 local W, H = 1280, 1024                   -- set snapshot size (H x H for eyepiece mode)
+
+W,H = 2000, 1600    -- trying more resolution
 
 -------------------------
 --

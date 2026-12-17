@@ -7,6 +7,7 @@ Lövell maintains a number of databases to support its functionality:
   * DSOs
   * Observations
   * Calibration files 
+  * Profiles (workflow and parameter bundles)
   * Telescopes
   * Cameras
   * FITS files headers
@@ -63,7 +64,23 @@ Bias, Darks, and Flats to be applied in the calibration of incoming images.
 
 !!! warning
     The handling of calibration master files is under review/development.  The screen may not look exactly like this.
+   
+##Profiles
+
+The Profiles database allows plugin workflow configurations and parameters to be saved as a bundle, and quickly reloaded.
+
+The current settings can be saved by entering a name in the bottom text box and hitting **Create Profile**.  Proffiles are selected by clicking on their spreadsheet row.  Hovering over a row shows the bundle's parameter settings in the information column.
+
+A selected profile may be loaded by hitting the **Load Profile** button at the top of the screen, or double-clicking the relevant row.  Similarly, it may be deleted with the **Delete Profile** button.
+
+Buttons are also provided to link to the **Workflow Editor** page (so that you can manually change plugin configuration) and an external line **Profile folder >>** which uses the system file browser to go to Lövell's **Settings** folder, which contains all the profiles as separate JSON files.
     
+![Profile database](images/Profiles.png)
+
+!!! tip
+    The text input box can be cleared by a right-click (or two-finger click for touch devices.)
+
+
 ## FITS file headers
 
 Unlike the other databases, this is not persistent between sessions, but is build dynamically from the file headers of incoming images for the current observation.  Depending on the acquisition software being used, this may have details of the image format, filters, cameras, mount positioning, temperature, and other parameters.  If present, some of the key values are extracted and stored in the observations database.
