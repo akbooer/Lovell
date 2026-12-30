@@ -69,11 +69,11 @@ Bias, Darks, and Flats to be applied in the calibration of incoming images.
 
 The Profiles database allows plugin workflow configurations and parameters to be saved as a bundle, and quickly reloaded.
 
-The current settings can be saved by entering a name in the bottom text box and hitting **Create Profile**.  Proffiles are selected by clicking on their spreadsheet row.  Hovering over a row shows the bundle's parameter settings in the information column.
+The current settings can be saved by entering a name in the bottom text box and hitting **Create Profile**.  Profiles are selected by clicking on their spreadsheet row.  Hovering over a row shows the bundle's parameter settings in the information column.
 
-A selected profile may be loaded by hitting the **Load Profile** button at the top of the screen, or double-clicking the relevant row.  Similarly, it may be deleted with the **Delete Profile** button.
+A selected profile may be loaded by hitting the **Load Profile** button at the top of the screen, or double-clicking the relevant row.  Similarly, once selected, it may be deleted with the **Delete Profile** button.
 
-Buttons are also provided to link to the **Workflow Editor** page (so that you can manually change plugin configuration) and an external line **Profile folder >>** which uses the system file browser to go to Lövell's **Settings** folder, which contains all the profiles as separate JSON files.
+Buttons are also provided to link to the **Workflow Editor** page (so that you can manually change plugin configuration) and an external link **Profile folder >>** which uses the system file browser to go to Lövell's **Settings** folder, which contains all the profiles as separate JSON files.
     
 ![Profile database](images/Profiles.png)
 
@@ -83,7 +83,7 @@ Buttons are also provided to link to the **Workflow Editor** page (so that you c
 
 ## FITS file headers
 
-Unlike the other databases, this is not persistent between sessions, but is build dynamically from the file headers of incoming images for the current observation.  Depending on the acquisition software being used, this may have details of the image format, filters, cameras, mount positioning, temperature, and other parameters.  If present, some of the key values are extracted and stored in the observations database.
+Unlike the other databases, this is not persistent between sessions, but is built dynamically from the file headers of incoming images for the current observation.  Depending on the acquisition software being used, this may have details of the image format, filters, cameras, mount positioning, temperature, and other parameters.  If present, some of the key values are extracted and stored in the observations database.
 
 ![FITS Headers](images/FITS.png)
 
